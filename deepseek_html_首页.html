@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业大模型AI智能管理中枢 · 首页线框图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #1e2a3a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 线框图主容器 */
+        .wireframe {
+            width: 1360px;
+            max-width: 100%;
+            background: #f2f4f8;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* 所有区块使用浅灰背景+深灰边框，模拟线框风格 */
+        .block {
+            background: #ffffff;
+            border: 2px solid #a0b8cc;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        /* 标题行 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border: none;
+            background: transparent;
+            padding: 0;
+            box-shadow: none;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: #b0c4de;
+            border: 2px solid #3a5670;
+            border-radius: 12px;
+        }
+        .system-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1e2f40;
+            letter-spacing: 0.5px;
+        }
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #2c3e50;
+        }
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: #d0ddee;
+            border: 2px solid #4a6380;
+            border-radius: 50%;
+        }
+
+        /* 侧边栏 + 主内容 两列布局 */
+        .dashboard {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* 左侧侧边栏 */
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 2px solid #a0b8cc;
+            border-radius: 20px;
+            padding: 20px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .menu-item {
+            padding: 12px 16px;
+            background: #e8edf3;
+            border: 2px solid #8fa5bc;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1a2b3c;
+            font-size: 16px;
+            text-align: center;
+        }
+        .menu-item.active {
+            background: #b6c9e0;
+            border-color: #2a4b74;
+        }
+
+        /* 右侧主内容区 */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* 顶部四指标卡片行 */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .kpi-card {
+            background: #ffffff;
+            border: 2px solid #a0b8cc;
+            border-radius: 20px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .kpi-label {
+            font-size: 16px;
+            color: #3a4f66;
+            font-weight: 500;
+        }
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0b1c2e;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .trend {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 4px 10px;
+            background: #dff0d8;
+            border: 2px solid #2d7a4b;
+            border-radius: 40px;
+            color: #1d6f3c;
+        }
+
+        /* 人机料法环五维卡片行 */
+        .five-dim-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+        .dim-card {
+            background: #ffffff;
+            border: 2px solid #a0b8cc;
+            border-radius: 20px;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .dim-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+        .dim-icon {
+            width: 32px;
+            height: 32px;
+            background: #cbd7e6;
+            border: 2px solid #557da5;
+            border-radius: 12px;
+        }
+        .dim-score {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1d3557;
+        }
+        .dim-alert {
+            font-size: 14px;
+            color: #a94442;
+            background: #f9e4e4;
+            border: 2px solid #c9302c;
+            border-radius: 30px;
+            padding: 6px 10px;
+            margin-top: 4px;
+        }
+
+        /* 中间双栏：实时动态 + 优化建议 */
+        .middle-row {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+        }
+        .feed, .suggestions {
+            background: #ffffff;
+            border: 2px solid #a0b8cc;
+            border-radius: 20px;
+            padding: 18px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f3a5f;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .title-icon {
+            width: 24px;
+            height: 24px;
+            background: #b7c9e2;
+            border: 2px solid #406e96;
+            border-radius: 8px;
+        }
+        .feed-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 2px dashed #b8ccdd;
+        }
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+        .feed-dot {
+            width: 12px;
+            height: 12px;
+            background: #4cae4c;
+            border: 2px solid #1e7e34;
+            border-radius: 50%;
+        }
+        .feed-dot.warning {
+            background: #f0ad4e;
+            border-color: #b06d27;
+        }
+        .feed-text {
+            flex: 1;
+            font-size: 15px;
+            color: #1f2e44;
+        }
+
+        .suggestion-item {
+            padding: 12px 0;
+            border-bottom: 2px dashed #b8ccdd;
+        }
+        .suggestion-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1f3a5f;
+        }
+        .suggestion-desc {
+            font-size: 14px;
+            color: #3d546d;
+            margin: 6px 0 4px;
+        }
+        .suggestion-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #4d6883;
+        }
+        .tag {
+            background: #e1eaf2;
+            border: 2px solid #6c8aaa;
+            border-radius: 30px;
+            padding: 2px 10px;
+        }
+
+        /* 底部学习进度 + 可视化占位 */
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .learning-progress {
+            background: #ffffff;
+            border: 2px solid #a0b8cc;
+            border-radius: 20px;
+            padding: 18px;
+        }
+        .progress-stats {
+            display: flex;
+            gap: 30px;
+            margin: 16px 0;
+        }
+        .stat-item {
+            font-size: 15px;
+        }
+        .stat-number {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0b2a44;
+        }
+        .progress-bar-bg {
+            height: 20px;
+            background: #e0eaf2;
+            border: 2px solid #7f9ab9;
+            border-radius: 40px;
+            margin: 12px 0;
+        }
+        .progress-fill {
+            width: 78%;
+            height: 100%;
+            background: #3b7eb0;
+            border-radius: 40px;
+            border: 2px solid #1b4e7a;
+        }
+
+        .preview-block {
+            background: #ffffff;
+            border: 2px solid #a0b8cc;
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .mini-chart {
+            height: 80px;
+            background: #dde5ef;
+            border: 2px solid #6b8db0;
+            border-radius: 12px;
+        }
+
+        /* 杂项装饰 */
+        .badge {
+            background: #d9e3f0;
+            border: 2px solid #506e8f;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 13px;
+        }
+
+        hr {
+            border: 2px dashed #b0c6db;
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="wireframe">
+
+    <!-- 头部导航 (线框图风格) -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo"></div>
+            <span class="system-name">工业大模型AI智能管理中枢</span>
+        </div>
+        <div class="user-area">
+            <span>战略合作企业 ｜ 智能工厂A</span>
+            <div class="user-avatar"></div>
+        </div>
+    </div>
+
+    <!-- 侧边栏 + 主内容 -->
+    <div class="dashboard">
+        <!-- 左侧菜单 -->
+        <div class="sidebar">
+            <div class="menu-item active">首页</div>
+            <div class="menu-item">实时监控</div>
+            <div class="menu-item">智能分析</div>
+            <div class="menu-item">优化建议</div>
+            <div class="menu-item">知识库</div>
+            <div class="menu-item">系统设置</div>
+        </div>
+
+        <!-- 右侧主内容区 -->
+        <div class="main">
+
+            <!-- 顶部KPI卡片 -->
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <span class="kpi-label">生产效率</span>
+                    <div class="kpi-value">92% <span class="trend">↑5.2%</span></div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">成本指数</span>
+                    <div class="kpi-value">0.87 <span class="trend">↓3.1%</span></div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">产品良率</span>
+                    <div class="kpi-value">98.7% <span class="trend">↑0.3%</span></div>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">工作强度指数</span>
+                    <div class="kpi-value">89 <span class="trend">较优</span></div>
+                </div>
+            </div>
+
+            <!-- 人机料法环五维卡片 -->
+            <div class="five-dim-row">
+                <div class="dim-card">
+                    <div class="dim-header"><div class="dim-icon"></div> 人</div>
+                    <div class="dim-score">88</div>
+                    <div class="dim-alert">疲劳预警 0</div>
+                    <div class="badge">排班完成率100%</div>
+                </div>
+                <div class="dim-card">
+                    <div class="dim-header"><div class="dim-icon"></div> 机</div>
+                    <div class="dim-score">74</div>
+                    <div class="dim-alert">5台需保养,2台能耗异常</div>
+                </div>
+                <div class="dim-card">
+                    <div class="dim-header"><div class="dim-icon"></div> 料</div>
+                    <div class="dim-score">92</div>
+                    <div class="dim-alert">B类低于安全库存</div>
+                </div>
+                <div class="dim-card">
+                    <div class="dim-header"><div class="dim-icon"></div> 法</div>
+                    <div class="dim-score">81</div>
+                    <div class="dim-alert">3项工艺执行偏差</div>
+                </div>
+                <div class="dim-card">
+                    <div class="dim-header"><div class="dim-icon"></div> 环</div>
+                    <div class="dim-score">95</div>
+                    <div class="dim-alert">温湿度正常</div>
+                </div>
+            </div>
+
+            <!-- 中间区域：实时动态 + 优化建议 -->
+            <div class="middle-row">
+                <!-- 实时动态 -->
+                <div class="feed">
+                    <div class="section-title"><div class="title-icon"></div> 实时生产动态</div>
+                    <div class="feed-item">
+                        <div class="feed-dot"></div>
+                        <span class="feed-text">3号装配线 设备运行正常 · 节拍 32s</span>
+                    </div>
+                    <div class="feed-item">
+                        <div class="feed-dot warning"></div>
+                        <span class="feed-text">5号热处理炉 能耗异常 ↑12%</span>
+                    </div>
+                    <div class="feed-item">
+                        <div class="feed-dot"></div>
+                        <span class="feed-text">原材料A 库存充足 · 可用15天</span>
+                    </div>
+                    <div class="feed-item">
+                        <div class="feed-dot warning"></div>
+                        <span class="feed-text">2号产线 人员疲劳指数上升</span>
+                    </div>
+                    <div class="feed-item">
+                        <div class="feed-dot"></div>
+                        <span class="feed-text">工艺法执行偏差 已推送优化</span>
+                    </div>
+                </div>
+                <!-- 智能优化建议列表 -->
+                <div class="suggestions">
+                    <div class="section-title"><div class="title-icon"></div> 智能优化建议 · 按优先级</div>
+                    <div class="suggestion-item">
+                        <div class="suggestion-title">⚡ 优先处理：装配线A节拍过慢</div>
+                        <div class="suggestion-desc">建议调整工位人员配置，预计提效12%</div>
+                        <div class="suggestion-meta"><span class="tag">人员调配</span><span>2h前生成</span></div>
+                    </div>
+                    <div class="suggestion-item">
+                        <div class="suggestion-title">⚡ 次优先：热处理炉能耗偏高</div>
+                        <div class="suggestion-desc">优化升温曲线，预计节能15%</div>
+                        <div class="suggestion-meta"><span class="tag">设备参数</span><span>5h前生成</span></div>
+                    </div>
+                    <div class="suggestion-item">
+                        <div class="suggestion-title">📋 待评估：原材料B供应商切换</div>
+                        <div class="suggestion-desc">成本可降5%，需验证质量稳定性</div>
+                        <div class="suggestion-meta"><span class="tag">供应链</span><span>1d前生成</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部：学习进度 + 可视化占位 -->
+            <div class="bottom-row">
+                <div class="learning-progress">
+                    <div class="section-title"><div class="title-icon"></div> 系统自我学习进度</div>
+                    <div class="progress-stats">
+                        <div class="stat-item"><span class="stat-number">1.2TB</span><br>累计处理数据</div>
+                        <div class="stat-item"><span class="stat-number">78%</span><br>建议采纳率</div>
+                    </div>
+                    <div>本周模型迭代2次 · 优化效果: 成本↓2.3% 效率↑4.1%</div>
+                    <div class="progress-bar-bg"><div class="progress-fill"></div></div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                        <span>训练轮次 142/180</span>
+                        <span>数据积累中</span>
+                    </div>
+                </div>
+                <div class="preview-block">
+                    <div class="section-title"><div class="title-icon"></div> 可视化预览 (能耗/效率趋势)</div>
+                    <div class="preview-grid">
+                        <div class="mini-chart"></div>
+                        <div class="mini-chart"></div>
+                        <div class="mini-chart"></div>
+                        <div class="mini-chart"></div>
+                    </div>
+                    <hr>
+                    <div style="display: flex; gap: 16px; font-size: 14px; color: #2c5778;">
+                        <span>🔹 优化前后对比卡片</span>
+                        <span>🔸 工厂布局缩略图</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最底部可能还有微信息，留白干净 -->
+            <div style="margin-top: 12px; font-size: 13px; color: #6082a4; text-align: right; border-top: 2px dashed #b0c6db; padding-top: 12px;">
+                数据实时更新 · 模型版本 V2.3.1 · 最后同步 10分钟前
+            </div>
+
+        </div> <!-- end main -->
+    </div> <!-- end dashboard -->
+</div> <!-- end wireframe -->
+</body>
+</html>
